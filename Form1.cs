@@ -14,10 +14,52 @@ namespace TemperatureConverter
 
         private void button1_Click(object sender, EventArgs e)
         {
+            double temp;
 
+            if (!double.TryParse(txtTemperature.Text, out temp))
+            {
+                MessageBox.Show("Please enter a valid temperature.");
+                return;
+            }
+
+            if (cmbConversion.SelectedItem == null)
+            {
+                MessageBox.Show("Please select a conversion type.");
+                return;
+            }
+
+            double result = 0;
+
+            switch (cmbConversion.SelectedItem.ToString())
+            {
+                case "Celsius to Fahrenheit":
+                    result = (temp * 9 / 5) + 32;
+                    lblResult.Text = "Result: " + result.ToString("F2") + " °F";
+                    break;
+
+                case "Fahrenheit to Celsius":
+                    result = (temp - 32) * 5 / 9;
+                    lblResult.Text = "Result: " + result.ToString("F2") + " °C";
+                    break;
+
+                case "Celsius to Kelvin":
+                    result = temp + 273.15;
+                    lblResult.Text = "Result: " + result.ToString("F2") + " K";
+                    break;
+
+                case "Kelvin to Celsius":
+                    result = temp - 273.15;
+                    lblResult.Text = "Result: " + result.ToString("F2") + " °C";
+                    break;
+            }
         }
 
         private void cmbConversion_SelectedIndexChanged(object sender, EventArgs e)
+        {
+
+        }
+
+        private void txtTemperature_TextChanged(object sender, EventArgs e)
         {
 
         }

@@ -63,6 +63,7 @@
             txtTemperature.Name = "txtTemperature";
             txtTemperature.Size = new Size(125, 27);
             txtTemperature.TabIndex = 2;
+            txtTemperature.TextChanged += txtTemperature_TextChanged;
             // 
             // label1
             // 
