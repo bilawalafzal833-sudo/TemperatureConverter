@@ -51,6 +51,15 @@ namespace TemperatureConverter
                     result = temp - 273.15;
                     lblResult.Text = "Result: " + result.ToString("F2") + " °C";
                     break;
+                case "Fahrenheit to Kelvin":
+                    result = (temp - 32) * 5 / 9 + 273.15;
+                    lblResult.Text = "Result: " + result.ToString("F2") + " K";
+                    break;
+
+                case "Kelvin to Fahrenheit":
+                    result = (temp - 273.15) * 9 / 5 + 32;
+                    lblResult.Text = "Result: " + result.ToString("F2") + " °F";
+                    break;
             }
         }
 
@@ -62,6 +71,18 @@ namespace TemperatureConverter
         private void txtTemperature_TextChanged(object sender, EventArgs e)
         {
 
+        }
+
+        private void btnExit_Click(object sender, EventArgs e)
+        {
+            Application.Exit();
+        }
+
+        private void btnClear_Click(object sender, EventArgs e)
+        {
+            txtTemperature.Clear();
+            cmbConversion.SelectedIndex = -1;
+            lblResult.Text = "Result:";
         }
     }
 }
